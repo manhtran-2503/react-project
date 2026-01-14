@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Challenge 4</title>
+    <style>
+      body{
+        padding: 10px;
+        font-family: Arial;
+      }
+      p {
+        margin: 0px;
+      }
+      .js-container {
+        display: flex;
+        flex-direction: column;
+        width: 300px;
+      }
+      .title {
+        font-size: 20px;
+        margin-bottom: 20px;
+      }
+      .input-container {
+        width: 180px;
+        display: flex;
+        flex-direction: column;
+      }
+      .input-container input {
+        height: 20px;
+        padding: 8px 0px 8px 15px;
+        border-radius: 5px;
+        border-width: 1px;
+        margin-bottom: 10px;
+        max-width: 160px;
+      }
+      .password-input-container {
+        display:flex;
+        align-items: center;
+      }
+      .password-input-container button {
+        margin-bottom: 10px;
+        margin-left: 10px;
+        cursor: pointer;
+      }
+      .button-container {
+        margin-top: 5px;
+      }
+      .button-container button {
+        background-color: rgb(0, 123, 255);
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 5px;
+        margin-right: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function WebSite() {
+        const [showPassword, setShowPassword] = React.useState(true);
+
+        function paswordShowHide() {
+          if(showPassword){ 
+            setShowPassword(false);
+          }else{
+            setShowPassword(true);
+          }
+        }
+
+        return (
+          <>
+            <div className="title-container">
+              <p className="title">Hello, welcome to my website</p>
+            </div>
+            <div className="input-container">
+              <input placeholder="Email" />
+              <div className="password-input-container">
+                <input 
+                  placeholder="Password" 
+                  type={showPassword ? "password" : "text"}
+                />
+                <button 
+                  onClick={paswordShowHide}
+                >
+                  {showPassword ? "Show" : "Hide"}
+                </button>
+              </div>
+            </div>
+            <div className="button-container">
+              <button>Login</button>
+              <button>Sign up</button>
+            </div>
+          </>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(<WebSite/>);
+    </script>
+  </body>
+</html>

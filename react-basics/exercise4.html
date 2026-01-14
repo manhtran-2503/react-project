@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Exercise4</title>
+    <style>
+      .button-on {
+        background-color: rgb(25, 135, 84);
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      .button-off {
+        background-color: rgb(220, 53, 69);
+        color: white;
+        padding: 10px 15px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      function ButtonComponent() {
+        const [isButtonOn, setIsButtonOn] = React.useState(true);
+        
+        function changeButtonStatus() {
+          if(isButtonOn){
+            setIsButtonOn(false);
+          }else{
+            setIsButtonOn(true);
+          }
+        }
+        return (
+          <>
+            <button 
+              className={isButtonOn ? "button-on" : "button-off"}
+              onClick={changeButtonStatus}
+            >
+              {isButtonOn ? "ON" : "OFF"}
+            </button>
+          </>
+        );
+      }
+
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(<ButtonComponent />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Lesson 1 Exercise</title>
+  </head>
+  <body>
+    <div id="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+      const container = document.querySelector('#js-container');
+      const productCost = 10 + 2 * 8;
+      console.log(productCost);
+      const shippingCost = 5;
+      let formattedDate = dayjs().format('MMMM D');
+      console.log(formattedDate);
+      let formattedTime = dayjs().format('HH:mm:ss');
+      console.log(formattedTime);
+      const lesson1Exercises = (
+        <div>
+          <p>Exercise 1a</p>
+          <button>Good job&#33;</button>
+          <p>Exercise 1b</p>
+          <p>My name is Manh</p>
+          <p>Exercise 1c</p>
+          <p>Cotton socks</p>
+          <p>Price: &#36;10</p>
+          <button>Add to Cart</button>
+          <p>Exercise 1d, 1e, 1f</p>
+          <p>Product cost: &#36;{productCost}</p>
+          <p>Shipping cost: &#36;{shippingCost}</p>
+          <p>Total cost: &#36;{productCost + shippingCost}</p>
+          <button>Place your order</button>
+          <p>Exercise 1g, 1h</p>
+          <p>Current Date: {formattedDate}</p>
+          <p>Exercuse 1i</p>
+          <p>Current Time: {dayjs().format('HH:mm:ss')}</p>
+          <p>Exercise 1j</p>
+        </div>
+      );
+      const root = ReactDOM.createRoot(container);
+      setInterval(() => {
+        let time = dayjs().format('HH:mm:ss');
+        const paragraph = <p>Current Time: {time}</p>;
+        console.log(time);
+        root.render(paragraph);
+      }, 1000);
+
+      
+    </script>
+  </body>
+</html>

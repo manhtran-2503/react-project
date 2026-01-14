@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Exercise 3</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="./react-basics.js"></script>
+    <script src="https://unpkg.com/supersimpledev@8.6.4/external-library.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+      function Counter({count, setCount}) {
+        function ButtonCount() {
+          setCount(count + 1);
+        }
+
+        return (
+          <button
+            onClick={ButtonCount}
+          >
+            Clicked {count} {count === 1 ? "time" : "times"}
+          </button>
+        );
+      }
+
+      function ResetButton({setCount}) {
+        function resetCount() {
+          setCount(0);
+        }
+
+        return (
+          <button
+            onClick={resetCount}
+          >
+            Reset
+          </button>
+        );
+      }
+
+      function App() {
+        const [count, setCount] = React.useState(0);
+        return (
+          <>
+            <Counter
+              count = {count}
+              setCount = {setCount}
+            />
+            <Counter
+              count = {count}
+              setCount = {setCount}
+            />
+            <ResetButton 
+              setCount = {setCount}
+            />
+          </>
+        );
+
+      }
+      const container = document.querySelector('.js-container');
+      const root = ReactDOM.createRoot(container);
+      root.render(<App />);
+    </script>
+  </body>
+</html>
