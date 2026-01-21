@@ -1,3 +1,10 @@
 export function NotFoundPage() {
-  return <div className="not-found">404 Not Found</div>;
+  return (
+    <>
+      <title>404 Not Found</title>
+      <div className="not-found">
+        <p>404 Not Found</p>
+      </div>
+    </>
+  );
 }
