@@ -7,7 +7,7 @@ import searchIcon from "../assets/images/icons/search-icon.png";
 export function Header({ cart }) {
   let totalQuantity = 0;
   cart.forEach((cartItem) => {
-    totalQuantity += cartItem.quanity;
+    totalQuantity += cartItem.quantity;
   });
 
   return (
@@ -34,7 +34,7 @@ export function Header({ cart }) {
 
         <NavLink className="cart-link header-link" to="/checkout">
           <img className="cart-icon" src={cartIcon} />
-          <div className="cart-quantity">{totalQuantity}</div>
+          <div className="cart-quantity">{totalQuantity || 0}</div>
           <div className="cart-text">Cart</div>
         </NavLink>
       </div>
