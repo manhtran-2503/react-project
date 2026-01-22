@@ -16,7 +16,7 @@ function App() {
     axios.get("/api/products").then((response) => {
       setProducts(response.data);
     });
-    axios.get("/api/cart-items").then((response) => {
+    axios.get("/api/cart-items?expand=product").then((response) => {
       console.log(response.data);
       setCart(response.data);
     });
@@ -25,12 +25,9 @@ function App() {
   return (
     <Routes>
       <Route index element={<HomePage products={products} cart={cart} />} />
-      <Route
-        path="/checkout"
-        element={<CheckoutPage products={products} cart={cart} />}
-      />
-      <Route path="/orders" element={<OrdersPage />} />
-      <Route path="/tracking" element={<TrackingPage />} />
+      <Route path="/checkout" element={<CheckoutPage cart={cart} />} />
+      <Route path="/orders" element={<OrdersPage cart={cart} />} />
+      <Route path="/tracking" element={<TrackingPage cart={cart} />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
