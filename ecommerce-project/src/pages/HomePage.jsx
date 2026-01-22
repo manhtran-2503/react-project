@@ -5,20 +5,7 @@ import "./HomePage.css";
 import checkMark from "../assets/images/icons/checkmark.png";
 //import { products } from "../../starting-code/data/products";
 
-export function HomePage() {
-  const [products, setProducts] = useState([]);
-  const [cart, setCart] = useState([]);
-
-  useEffect(() => {
-    axios.get("/api/products").then((response) => {
-      setProducts(response.data);
-    });
-    axios.get("/api/cart-items").then((response) => {
-      console.log(response.data);
-      setCart(response.data);
-    });
-  }, []);
-
+export function HomePage({ products, cart }) {
   return (
     <>
       <link rel="icon" type="images/svg+xml" href="home-favicon.png" />
