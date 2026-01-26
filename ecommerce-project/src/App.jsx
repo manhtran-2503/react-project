@@ -17,7 +17,6 @@ function App() {
       setProducts(response.data);
     });
     axios.get("/api/cart-items?expand=product").then((response) => {
-      console.log(response.data);
       setCart(response.data);
     });
   }, []);
