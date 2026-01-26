@@ -1,11 +1,10 @@
 import { useState, useEffect, Fragment } from "react";
 import axios from "axios";
-import dayjs from "dayjs";
-import { dateFormat } from "../utils/dateTimeFormat";
-import { formatMoney } from "../utils/money";
-import { Header } from "../components/Header";
+import { dateFormat } from "../../utils/dateTimeFormat";
+import { formatMoney } from "../../utils/money";
+import { Header } from "../../components/Header";
 
-import buyAgainIcon from "../assets/images/icons/buy-again.png";
+import buyAgainIcon from "../../assets/images/icons/buy-again.png";
 import "./OrdersPage.css";
 
 export function OrdersPage({ cart }) {
