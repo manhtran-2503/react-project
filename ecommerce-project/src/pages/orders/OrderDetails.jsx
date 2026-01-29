@@ -1,3 +1,4 @@
+import { NavLink } from "react-router";
 import { dateFormat } from "../../utils/dateTimeFormat";
 import buyAgainIcon from "../../assets/images/icons/buy-again.png";
 import { Fragment } from "react";
@@ -28,11 +29,11 @@ export function OrderDetails({ order }) {
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <NavLink to={`/tracking/${order.id}/${orderProduct.product.id}`}>
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </NavLink>
             </div>
           </Fragment>
         );
