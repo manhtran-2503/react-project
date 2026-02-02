@@ -8,7 +8,6 @@ export function CheckoutHeader({ cart }) {
   let quantityTotal = 0;
   cart.forEach((cartItem) => {
     quantityTotal += cartItem.quantity;
-    console.log(quantityTotal);
   });
 
   return (
