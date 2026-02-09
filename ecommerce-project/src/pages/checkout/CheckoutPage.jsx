@@ -8,7 +8,6 @@ import "./CheckoutPage.css";
 export function CheckoutPage({ cart, loadCart }) {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
-
   useEffect(() => {
     const loadPaymentSummary = async () => {
       const response = await axios.get("/api/payment-summary");
