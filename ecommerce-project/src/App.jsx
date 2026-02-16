@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import axios from "axios";
 import { Routes, Route } from "react-router";
 import { HomePage } from "./pages/home/HomePage";
@@ -10,14 +10,14 @@ import "./App.css";
 
 window.axios = axios;
 function App() {
-  const [products, setProducts] = useState([]);
+  //const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
 
   const loadCart = async () => {
     const response = await axios.get("/api/cart-items?expand=product");
     setCart(response.data);
   };
-
+  /*
   useEffect(() => {
     const fetchProducts = async () => {
       const response = await axios.get("/api/products");
@@ -26,15 +26,10 @@ function App() {
     fetchProducts();
     loadCart();
   }, []);
-
+*/
   return (
     <Routes>
-      <Route
-        index
-        element={
-          <HomePage products={products} cart={cart} loadCart={loadCart} />
-        }
-      />
+      <Route index element={<HomePage cart={cart} loadCart={loadCart} />} />
       <Route
         path="/checkout"
         element={<CheckoutPage cart={cart} loadCart={loadCart} />}
