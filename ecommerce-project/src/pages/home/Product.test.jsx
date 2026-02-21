@@ -9,6 +9,7 @@ vi.mock("axios");
 describe("Product component", () => {
   let product;
   let loadCart;
+  let user;
 
   beforeEach(() => {
     product = {
@@ -24,6 +25,7 @@ describe("Product component", () => {
     };
 
     loadCart = vi.fn();
+    user = userEvent.setup();
   });
 
   it("displays the product detail correctly", () => {
@@ -50,7 +52,7 @@ describe("Product component", () => {
 
   (it("adds product to the cart"),
     async () => {
-      const user = userEvent.setup();
+      //const user = userEvent.setup();
 
       render(<Product product={product} loadCart={loadCart} />);
 
@@ -63,4 +65,35 @@ describe("Product component", () => {
 
       expect(loadCart).toHaveBeenCalled();
     });
+
+  it("displays quantity in product quantity selector", () => {
+    render(<Product product={product} loadCart={loadCart} />);
+    const quantitySelector = screen.getByTestId("product-quantity-container");
+    expect(quantitySelector).toHaveValue("1");
+  });
+
+  it("select quantity in product quantity selector", async () => {
+    //const user = userEvent.setup();
+    render(<Product product={product} loadCart={loadCart} />);
+    const quantitySelector = screen.getByTestId("product-quantity-container");
+    await user.selectOptions(quantitySelector, "2");
+    expect(quantitySelector).toHaveValue("2");
+  });
+
+  it("Add to cart button with new quantity", async () => {
+    //const user = userEvent.setup();
+    render(<Product product={product} loadCart={loadCart} />);
+    await user.selectOptions(
+      screen.getByTestId("product-quantity-container"),
+      "3",
+    );
+    await user.click(screen.getByTestId("add-to-cart-button"));
+
+    expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 3,
+    });
+
+    expect(loadCart).toHaveBeenCalled();
+  });
 });
