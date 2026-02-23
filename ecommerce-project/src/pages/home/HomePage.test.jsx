@@ -10,8 +10,12 @@ vi.mock("axios");
 describe("HomePage component", () => {
   let loadCart;
 
+  let user;
+
   beforeEach(() => {
     loadCart = vi.fn();
+    user = userEvent.setup();
+
     axios.get.mockImplementation((urlPath) => {
       if (urlPath === "/api/products") {
         return {
@@ -68,5 +72,95 @@ describe("HomePage component", () => {
     expect(
       within(productContainer[1]).getByText("Intermediate Size Basketball"),
     ).toBeInTheDocument();
+  });
+
+  it("Add to Cart button works", async () => {
+    render(
+      <MemoryRouter>
+        <HomePage cart={[]} loadCart={loadCart} />
+      </MemoryRouter>,
+    );
+
+    const productContainer = await screen.findAllByTestId("product-container");
+
+    const firstAddToCartBtn = within(productContainer[0]).getByTestId(
+      "add-to-cart-button",
+    );
+    const secondAddToCartBtn = within(productContainer[1]).getByTestId(
+      "add-to-cart-button",
+    );
+
+    expect(firstAddToCartBtn).toBeInTheDocument();
+    expect(secondAddToCartBtn).toBeInTheDocument();
+
+    await user.click(firstAddToCartBtn);
+    expect(axios.post).toHaveBeenNthCalledWith(1, "/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 1,
+    });
+
+    await user.click(secondAddToCartBtn);
+    expect(axios.post).toHaveBeenNthCalledWith(2, "/api/cart-items", {
+      productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+      quantity: 1,
+    });
+
+    expect(loadCart).toHaveBeenCalledTimes(3);
+  });
+
+  it("Update quantity before add to cart", async () => {
+    render(
+      <MemoryRouter>
+        <HomePage cart={[]} loadCart={loadCart} />
+      </MemoryRouter>,
+    );
+
+    const productContainers = await screen.findAllByTestId("product-container");
+
+    const firstProductQuantitySelector = within(
+      productContainers[0],
+    ).getByTestId("product-quantity-container");
+    expect(firstProductQuantitySelector).toBeInTheDocument();
+
+    const firstProductAddToCartButton = within(
+      productContainers[0],
+    ).getByTestId("add-to-cart-button");
+    expect(firstProductAddToCartButton).toBeInTheDocument();
+
+    await user.selectOptions(firstProductQuantitySelector, "2");
+
+    expect(firstProductQuantitySelector).toHaveValue("2");
+
+    await user.click(firstProductAddToCartButton);
+
+    expect(axios.post).toHaveBeenNthCalledWith(3, "/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 2,
+    });
+
+    expect(loadCart).toHaveBeenCalled();
+
+    const secondProductQuantitySelector = within(
+      productContainers[0],
+    ).getByTestId("product-quantity-container");
+    expect(secondProductQuantitySelector).toBeInTheDocument();
+
+    const secondProductAddToCartButton = within(
+      productContainers[0],
+    ).getByTestId("add-to-cart-button");
+    expect(secondProductAddToCartButton).toBeInTheDocument();
+
+    await user.selectOptions(secondProductQuantitySelector, "3");
+
+    expect(secondProductQuantitySelector).toHaveValue("3");
+
+    await user.click(secondProductAddToCartButton);
+
+    expect(axios.post).toHaveBeenNthCalledWith(4, "/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 3,
+    });
+
+    expect(loadCart).toHaveBeenCalled();
   });
 });
